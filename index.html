@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>수도권 청약 공고 지도 (2026-12-02 기준)</title>
+<title>수도권 청약 공고 지도 (2026-12-03 기준)</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <style>
   html, body, #map { margin: 0; padding: 0; width: 100%; height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif; }
@@ -23,17 +23,13 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
 }).addTo(map);
 
 const items = [
-  {id: 9, name: "고양 한신더휴 퍼스트원", type: "민영 · 경기 고양", sched: "특공 11.30 / 1순위 12.01 / 2순위 12.02", price: "59~84㎡ 5.99~8.46억", lat: 37.62236, lng: 126.83604, color: "#2563eb", url: "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000585&pblancNo=2026000585"},
-  {id: 10, name: "왕숙 한신더휴 센텀 (A-17BL)", type: "공공분양 · 경기 남양주", sched: "특공 11.30 / 1순위 12.01 / 2순위 12.02", price: "59㎡ 5.99~6.07억", lat: 37.65065, lng: 127.16240, color: "#2563eb", url: "https://bizwave.kr/notice/applyhome_apt-2026000575"},
-  {id: 11, name: "수원당수 1·2단지 행복주택", type: "LH 행복주택 · 경기 수원", sched: "11.30(월)~12.02(수) 16:00", price: "보증금 2,312~4,464만 / 월 10.2~19.7만", lat: 37.28872, lng: 126.94022, color: "#2563eb", url: "https://apply.lh.or.kr/"},
   {id: 12, name: "의정부우정 A-1블록 순번추첨", type: "LH 공공분양 · 경기 의정부", sched: "12.07(월)~12.10(목) 17:00", price: "59㎡ 평균 3.87억", lat: 37.76013, lng: 127.03232, color: "#2563eb", url: "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061211&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027"},
-  {id: 13, name: "소사 휴먼빌 (소사본동)", type: "민영 · 경기 부천 소사구", sched: "특공 11.30 / 1순위 12.01 / 2순위 12.02", price: "59㎡ 4.94~5.59억 / 84㎡ 6.96~7.88억", lat: 37.47329, lng: 126.80123, color: "#2563eb", url: "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000591&pblancNo=2026000591"},
-  {id: 17, name: "청량리 롯데캐슬 하이루체 (재공급)", type: "민영 재공급 · 서울 동대문", sched: "12.02(수) 09:00~17:30", price: "59B 8.24억 (+승계 1,755만)", lat: 37.58709, lng: 127.04444, color: "#2563eb", url: "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026930047&pblancNo=2026930047"},
   {id: 19, name: "용인반도체클러스터 동일하이빌 파크밸리 2단지", type: "민영 · 경기 용인 처인", sched: "특공 12.07~08 / 1순위 12.09 / 2순위 12.10", price: "59~84㎡ 4.02~5.68억", lat: 37.16661, lng: 127.31321, color: "#2563eb", url: "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000612&pblancNo=2026000612"},
   {id: 20, name: "병점복합타운 주복1블록 공공분양", type: "LH 공공분양 · 경기 화성", sched: "특공 12.07~08 / 일반 12.09~10", price: "61~84㎡ 4.71~6.92억", lat: 37.20682, lng: 127.03327, color: "#2563eb", url: "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000611&pblancNo=2026000611"},
   {id: 21, name: "송도 대광로제비앙 모아엘가", type: "민영 · 인천 연수구 송도", sched: "특공 12.07 / 1순위 12.08 / 2순위 12.09", price: "84㎡ 8.45~8.88억", lat: 37.37659, lng: 126.68440, color: "#2563eb", url: "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000574&pblancNo=2026000574"},
   {id: 22, name: "금정역 개성로니엘(5차) 임의공급", type: "민영 임의공급 · 경기 군포", sched: "12.02(수)~12.04(금) 09:00~17:30", price: "72·81㎡ 6.80~7.12억", lat: 37.36798, lng: 126.94431, color: "#2563eb", url: "https://www.applyhome.co.kr/"},
-  {id: 23, name: "화성 향남 롯데캐슬 시그니처 무순위", type: "민영 무순위 · 경기 화성", sched: "12.08(화)", price: "84D 4.75~5.39억 (+발코니 2,670만)", lat: 37.09709, lng: 126.90743, color: "#16a34a", url: "https://www.applyhome.co.kr/"}
+  {id: 23, name: "화성 향남 롯데캐슬 시그니처 무순위", type: "민영 무순위 · 경기 화성", sched: "12.08(화)", price: "84D 4.75~5.39억 (+발코니 2,670만)", lat: 37.09709, lng: 126.90743, color: "#2563eb", url: "https://www.applyhome.co.kr/"},
+  {id: 24, name: "용인 양지 서희스타힐스 하이뷰(2회차)", type: "민영 조합원취소분 · 경기 용인 처인", sched: "1순위 12.14(월) / 2순위 12.15(화)", price: "59~84㎡ 4.19~5.62억", lat: 37.23677, lng: 127.28022, color: "#16a34a", url: "https://cheongyakgak.com/notice/2026000619/"}
 ];
 
 items.forEach(it => {
@@ -47,9 +43,9 @@ items.forEach(it => {
 const legend = L.control({position: 'topright'});
 legend.onAdd = () => {
   const div = L.DomUtil.create('div', 'legend');
-  div.innerHTML = '<b>수도권 청약 11건 (12/02 기준)</b><br>' +
-    '<span class="dot" style="background:#16a34a"></span>12/02 신규 (1건)<br>' +
-    '<span class="dot" style="background:#2563eb"></span>기존 모집 중 (10건)';
+  div.innerHTML = '<b>수도권 청약 7건 (12/03 기준)</b><br>' +
+    '<span class="dot" style="background:#16a34a"></span>12/03 신규 (1건)<br>' +
+    '<span class="dot" style="background:#2563eb"></span>기존 모집 중 (6건)';
   return div;
 };
 legend.addTo(map);
