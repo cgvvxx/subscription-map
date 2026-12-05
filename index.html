@@ -3,13 +3,12 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>수도권 청약 공고 지도 (2026-12-03 기준)</title>
+<title>수도권 청약 공고 지도 (2026-12-05 기준)</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <style>
   html, body, #map { margin: 0; padding: 0; width: 100%; height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif; }
   .legend { background: rgba(255,255,255,0.95); padding: 10px 14px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.15); font-size: 13px; line-height: 1.6; }
   .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
-  .pin-label { background: #fff; border: 2px solid #2563eb; border-radius: 6px; padding: 2px 6px; font-size: 12px; font-weight: 600; white-space: nowrap; box-shadow: 0 1px 4px rgba(0,0,0,0.2); }
 </style>
 </head>
 <body>
@@ -27,9 +26,11 @@ const items = [
   {id: 19, name: "용인반도체클러스터 동일하이빌 파크밸리 2단지", type: "민영 · 경기 용인 처인", sched: "특공 12.07~08 / 1순위 12.09 / 2순위 12.10", price: "59~84㎡ 4.02~5.68억", lat: 37.16661, lng: 127.31321, color: "#2563eb", url: "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000612&pblancNo=2026000612"},
   {id: 20, name: "병점복합타운 주복1블록 공공분양", type: "LH 공공분양 · 경기 화성", sched: "특공 12.07~08 / 일반 12.09~10", price: "61~84㎡ 4.71~6.92억", lat: 37.20682, lng: 127.03327, color: "#2563eb", url: "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000611&pblancNo=2026000611"},
   {id: 21, name: "송도 대광로제비앙 모아엘가", type: "민영 · 인천 연수구 송도", sched: "특공 12.07 / 1순위 12.08 / 2순위 12.09", price: "84㎡ 8.45~8.88억", lat: 37.37659, lng: 126.68440, color: "#2563eb", url: "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000574&pblancNo=2026000574"},
-  {id: 22, name: "금정역 개성로니엘(5차) 임의공급", type: "민영 임의공급 · 경기 군포", sched: "12.02(수)~12.04(금) 09:00~17:30", price: "72·81㎡ 6.80~7.12억", lat: 37.36798, lng: 126.94431, color: "#2563eb", url: "https://www.applyhome.co.kr/"},
   {id: 23, name: "화성 향남 롯데캐슬 시그니처 무순위", type: "민영 무순위 · 경기 화성", sched: "12.08(화)", price: "84D 4.75~5.39억 (+발코니 2,670만)", lat: 37.09709, lng: 126.90743, color: "#2563eb", url: "https://www.applyhome.co.kr/"},
-  {id: 24, name: "용인 양지 서희스타힐스 하이뷰(2회차)", type: "민영 조합원취소분 · 경기 용인 처인", sched: "1순위 12.14(월) / 2순위 12.15(화)", price: "59~84㎡ 4.19~5.62억", lat: 37.23677, lng: 127.28022, color: "#16a34a", url: "https://cheongyakgak.com/notice/2026000619/"}
+  {id: 24, name: "용인 양지 서희스타힐스 하이뷰(2회차)", type: "민영 조합원취소분 · 경기 용인 처인", sched: "1순위 12.14(월) / 2순위 12.15(화)", price: "59~84㎡ 4.19~5.62억", lat: 37.23677, lng: 127.28022, color: "#2563eb", url: "https://cheongyakgak.com/notice/2026000619/"},
+  {id: 25, name: "의정부법조타운지구 S1블록 공공분양", type: "LH 공공분양 · 경기 의정부 고산동", sched: "특공 12.15~16 / 일반 12.17~18 10:00~17:00", price: "59㎡ 4.48억 / 74A 5.43억 / 84A 6.16억", lat: 37.72714, lng: 127.09868, color: "#16a34a", url: "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000621&pblancNo=2026000621"},
+  {id: 26, name: "의정부법조타운지구 S3블록 공공분양", type: "LH 공공분양 · 경기 의정부 고산동", sched: "특공 12.15~16 / 일반 12.17~18 10:00~17:00", price: "59㎡ 4.48억 / 81㎡ 5.94억", lat: 37.72457, lng: 127.10201, color: "#16a34a", url: "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000617&pblancNo=2026000617"},
+  {id: 27, name: "용인반도체클러스터 라온프라이빗 파크원", type: "민영 · 경기 용인 원삼 (분상제)", sched: "특공 12.14~15 / 1순위 12.16 / 2순위 12.17", price: "59㎡ 4.30~4.40억 / 84㎡ 5.61억", lat: 37.16150, lng: 127.31663, color: "#16a34a", url: "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000595&pblancNo=2026000595"}
 ];
 
 items.forEach(it => {
@@ -43,8 +44,8 @@ items.forEach(it => {
 const legend = L.control({position: 'topright'});
 legend.onAdd = () => {
   const div = L.DomUtil.create('div', 'legend');
-  div.innerHTML = '<b>수도권 청약 7건 (12/03 기준)</b><br>' +
-    '<span class="dot" style="background:#16a34a"></span>12/03 신규 (1건)<br>' +
+  div.innerHTML = '<b>수도권 청약 9건 (12/05 기준)</b><br>' +
+    '<span class="dot" style="background:#16a34a"></span>12/05 신규 (3건)<br>' +
     '<span class="dot" style="background:#2563eb"></span>기존 모집 중 (6건)';
   return div;
 };
