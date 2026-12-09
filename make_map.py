@@ -21,7 +21,6 @@ ITEMS = [
     dict(id=19, name="용인 동일하이빌 2단지", sub="민영 · 용인 처인", lat=37.16661, lng=127.31321, new=False),
     dict(id=20, name="병점복합타운 주복1", sub="LH 공공분양 · 화성", lat=37.20682, lng=127.03327, new=False),
     dict(id=21, name="송도 대광로제비앙 모아엘가", sub="민영 · 인천 연수", lat=37.37659, lng=126.68440, new=False),
-    dict(id=23, name="화성 향남 롯데캐슬 시그니처", sub="민영 무순위 · 화성", lat=37.09709, lng=126.90743, new=False),
     dict(id=24, name="용인 양지 서희스타힐스 하이뷰", sub="민영 · 용인 처인", lat=37.23677, lng=127.28022, new=False),
     dict(id=25, name="의정부법조타운 S1블록", sub="LH 공공분양 · 의정부", lat=37.72714, lng=127.09868, new=True),
     dict(id=26, name="의정부법조타운 S3블록", sub="LH 공공분양 · 의정부", lat=37.72457, lng=127.10201, new=True),
@@ -97,7 +96,7 @@ def main():
                   font=f_pin, fill=(255, 255, 255))
 
     # 지도 위 제목
-    title = "수도권 청약 모집 중 9건 · 2026-12-05"
+    title = "수도권 청약 모집 중 8건 · 2026-12-09"
     tb = draw.textbbox((0, 0), title, font=f_title)
     draw.rounded_rectangle([18, 18, 18 + tb[2] + 36, 18 + tb[3] + 30], radius=12, fill=(255, 255, 255))
     draw.text((36, 30), title, font=f_title, fill=(17, 24, 39))
@@ -127,7 +126,7 @@ def main():
     draw.ellipse([tx0, ly + 14, tx0 + 20, ly + 34], fill=(22, 163, 74))
     draw.text((tx0 + 30, ly + 10), "12/05 신규 3건", font=f_sub, fill=(17, 24, 39))
     draw.ellipse([tx0, ly + 44, tx0 + 20, ly + 64], fill=(37, 99, 235))
-    draw.text((tx0 + 30, ly + 40), "기존 모집 중 6건", font=f_sub, fill=(17, 24, 39))
+    draw.text((tx0 + 30, ly + 40), "기존 모집 중 5건", font=f_sub, fill=(17, 24, 39))
     draw.text((tx0 - 16, MH - 20), "※ 서로 가까운 공고(12·25·26)는 겹치지 않게 핀을 살짝 띄워 표시",
               font=ImageFont.truetype(FONT_PATH, 17), fill=(120, 120, 120))
 
