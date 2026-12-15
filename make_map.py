@@ -10,7 +10,7 @@ import sys
 import urllib.request
 from PIL import Image, ImageDraw, ImageFont
 
-FONT_PATH = "/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.otf"
+FONT_PATH = "/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf"
 TILE = 256
 UA = {"User-Agent": "subscription-map/1.0 (personal use)"}
 ZOOM = 10
@@ -21,8 +21,6 @@ ITEMS = [
     dict(id=25, name="의정부법조타운 S1블록", sub="LH 공공분양 · 의정부", lat=37.72714, lng=127.09868, new=False),
     dict(id=26, name="의정부법조타운 S3블록", sub="LH 공공분양 · 의정부", lat=37.72457, lng=127.10201, new=False),
     dict(id=27, name="라온프라이빗 파크원", sub="민영 · 용인 원삼", lat=37.16150, lng=127.31663, new=False),
-    dict(id=28, name="서울대벤처타운역 푸르지오", sub="민영 임의공급 · 서울 관악", lat=37.46069, lng=126.93263, new=False),
-    dict(id=29, name="중앙하이츠 구성 플랫폼시티", sub="민영 무순위 · 용인 기흥", lat=37.29678, lng=127.11741, new=False),
 ]
 
 
@@ -94,7 +92,7 @@ def main():
                   font=f_pin, fill=(255, 255, 255))
 
     # 지도 위 제목
-    title = "수도권 청약 모집 중 6건 · 2026-12-11"
+    title = "수도권 청약 모집 중 4건 · 2026-12-15"
     tb = draw.textbbox((0, 0), title, font=f_title)
     draw.rounded_rectangle([18, 18, 18 + tb[2] + 36, 18 + tb[3] + 30], radius=12, fill=(255, 255, 255))
     draw.text((36, 30), title, font=f_title, fill=(17, 24, 39))
