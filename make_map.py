@@ -17,7 +17,6 @@ ZOOM = 10
 PANEL_W = 600
 
 ITEMS = [
-    dict(id=24, name="용인 양지 서희스타힐스 하이뷰", sub="민영 · 용인 처인", lat=37.23677, lng=127.28022, new=False),
     dict(id=25, name="의정부법조타운 S1블록", sub="LH 공공분양 · 의정부", lat=37.72714, lng=127.09868, new=False),
     dict(id=26, name="의정부법조타운 S3블록", sub="LH 공공분양 · 의정부", lat=37.72457, lng=127.10201, new=False),
     dict(id=27, name="라온프라이빗 파크원", sub="민영 · 용인 원삼", lat=37.16150, lng=127.31663, new=False),
@@ -92,7 +91,7 @@ def main():
                   font=f_pin, fill=(255, 255, 255))
 
     # 지도 위 제목
-    title = "수도권 청약 모집 중 4건 · 2026-12-15"
+    title = "수도권 청약 모집 중 3건 · 2026-12-16"
     tb = draw.textbbox((0, 0), title, font=f_title)
     draw.rounded_rectangle([18, 18, 18 + tb[2] + 36, 18 + tb[3] + 30], radius=12, fill=(255, 255, 255))
     draw.text((36, 30), title, font=f_title, fill=(17, 24, 39))
@@ -120,9 +119,9 @@ def main():
     ly = MH - 152
     draw.rounded_rectangle([tx0 - 16, ly, MW + PANEL_W - 32, ly + 110], radius=10, fill=(248, 250, 252))
     draw.ellipse([tx0, ly + 14, tx0 + 20, ly + 34], fill=(37, 99, 235))
-    draw.text((tx0 + 30, ly + 10), "모집 중 6건 (12/11 기준)", font=f_sub, fill=(17, 24, 39))
-    draw.text((tx0 + 30, ly + 42), "12/10 마감 3건(12·19·20)은 지도에서 제외", font=f_sub, fill=(75, 85, 99))
-    draw.text((tx0 + 30, ly + 74), "12/11 신규 편입 없음", font=f_sub, fill=(75, 85, 99))
+    draw.text((tx0 + 30, ly + 10), "모집 중 3건 (12/16 기준)", font=f_sub, fill=(17, 24, 39))
+    draw.text((tx0 + 30, ly + 42), "12/15 마감 1건(24)은 지도에서 제외", font=f_sub, fill=(75, 85, 99))
+    draw.text((tx0 + 30, ly + 74), "12/16 신규 편입 없음", font=f_sub, fill=(75, 85, 99))
     draw.text((tx0 - 16, ly - 34), "※ 서로 가까운 공고(25·26)는 겹치지 않게 핀을 살짝 띄워 표시",
               font=ImageFont.truetype(FONT_PATH, 17), fill=(120, 120, 120))
 
