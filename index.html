@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>수도권 청약 공고 지도 (2026-12-16 기준)</title>
+<title>수도권 청약 공고 지도 (2026-12-18 기준)</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <style>
   html, body, #map { margin: 0; padding: 0; width: 100%; height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif; }
@@ -23,8 +23,7 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
 
 const items = [
   {id: 25, name: "의정부법조타운지구 S1블록 공공분양", type: "LH 공공분양 · 경기 의정부 고산동", sched: "특공 12.15~16 / 일반 12.17~18 10:00~17:00", price: "59㎡ 4.48억 / 74A 5.43억 / 84A 6.16억", lat: 37.72714, lng: 127.09868, color: "#2563eb", url: "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000621&pblancNo=2026000621"},
-  {id: 26, name: "의정부법조타운지구 S3블록 공공분양", type: "LH 공공분양 · 경기 의정부 고산동", sched: "특공 12.15~16 / 일반 12.17~18 10:00~17:00", price: "59㎡ 4.48억 / 81㎡ 5.94억", lat: 37.72457, lng: 127.10201, color: "#2563eb", url: "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000617&pblancNo=2026000617"},
-  {id: 27, name: "용인반도체클러스터 라온프라이빗 파크원", type: "민영 · 경기 용인 원삼 (분상제)", sched: "특공 12.14~15 / 1순위 12.16 / 2순위 12.17", price: "59㎡ 4.30~4.40억 / 84㎡ 5.61억", lat: 37.16150, lng: 127.31663, color: "#2563eb", url: "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000595&pblancNo=2026000595"}
+  {id: 26, name: "의정부법조타운지구 S3블록 공공분양", type: "LH 공공분양 · 경기 의정부 고산동", sched: "특공 12.15~16 / 일반 12.17~18 10:00~17:00", price: "59㎡ 4.48억 / 81㎡ 5.94억", lat: 37.72457, lng: 127.10201, color: "#2563eb", url: "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000617&pblancNo=2026000617"}
 ];
 
 const group = [];
@@ -41,10 +40,10 @@ map.fitBounds(L.featureGroup(group).getBounds().pad(0.12));
 const legend = L.control({position: 'topright'});
 legend.onAdd = () => {
   const div = L.DomUtil.create('div', 'legend');
-  div.innerHTML = '<b>수도권 청약 모집 중 3건 (12/16 기준)</b><br>' +
-    '<span class="dot" style="background:#2563eb"></span>모집 중 (3건)<br>' +
-    '12/15 마감 1건(24)은 지도에서 제외<br>' +
-    '12/16 신규 편입 없음';
+  div.innerHTML = '<b>수도권 청약 모집 중 2건 (12/18 기준)</b><br>' +
+    '<span class="dot" style="background:#2563eb"></span>모집 중 (2건)<br>' +
+    '12/17 마감 1건(27)은 지도에서 제외<br>' +
+    '12/18 신규 편입 없음';
   return div;
 };
 legend.addTo(map);
