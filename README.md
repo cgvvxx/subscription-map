@@ -1,6 +1,6 @@
 # 수도권 청약 공고 지도
 
-최신 지도 (2026-12-19 기준):
+최신 지도 (2026-12-20 기준):
 
 ![최신 수도권 청약 지도](map.png)
 
@@ -12,6 +12,7 @@
 
 | 날짜 | 변경 요약 | 지도 이미지 | 웹 지도 |
 | --- | --- | --- | --- |
+| 2026-12-20 | 힐스테이트 고덕엘리스트 A35BL·A31BL 추가 (활성 4건) | [map.png](archive/2026-12-20/map.png) | [index.html](archive/2026-12-20/index.html) |
 | 2026-12-19 | 의정부 S1/S3 마감, 수원 당수 B-3·검단 라비에 추가 (활성 2건) | [map.png](archive/2026-12-19/map.png) | [index.html](archive/2026-12-19/index.html) |
 | 2026-12-18 | 활성 2건 기준 갱신 | [map.png](archive/2026-12-18/map.png) | [index.html](archive/2026-12-18/index.html) |
 | 2026-12-16 | 활성 3건 기준 갱신 | [map.png](archive/2026-12-16/map.png) | [index.html](archive/2026-12-16/index.html) |

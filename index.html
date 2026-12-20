@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>수도권 청약 공고 지도 (2026-12-19 기준)</title>
+<title>수도권 청약 공고 지도 (2026-12-20 기준)</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <style>
   html, body, #map { margin: 0; padding: 0; width: 100%; height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif; }
@@ -15,15 +15,17 @@
 <div id="map"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-const map = L.map('map').setView([37.48, 127.05], 10);
+const map = L.map('map').setView([37.35, 126.95], 10);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
   attribution: '&copy; OpenStreetMap contributors',
   maxZoom: 18
 }).addTo(map);
 
 const items = [
-  {id: 30, name: "수원당수지구 B-3블록 공공분양주택", type: "LH 공공분양 · 경기 수원 권선구 당수동", sched: "특공 12.28 / 일반 12.29~30 10:00~17:00", price: "59A 5.08억 / 74A 6.20억 / 84A 7.25억", lat: 37.28864, lng: 126.94016, color: "#16a34a", url: "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?aisTpCd=05&ccrCnntSysDsCd=02&mi=1027&panId=0000061235&uppAisTpCd=05"},
-  {id: 31, name: "검단 서해그랑블 라비에", type: "민영 · 인천 검단구 왕길동", sched: "특공 12.28 / 1순위 12.29 / 2순위 12.30", price: "84㎡ 5.92~6.00억", lat: 37.59851, lng: 126.65316, color: "#16a34a", url: "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000616&pblancNo=2026000616"}
+  {id: 30, name: "수원당수지구 B-3블록 공공분양주택", type: "LH 공공분양 · 경기 수원 권선구 당수동", sched: "특공 12.28 / 일반 12.29~30 10:00~17:00", price: "59A 5.08억 / 74A 6.20억 / 84A 7.25억", lat: 37.28864, lng: 126.94016, color: "#2563eb", url: "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?aisTpCd=05&ccrCnntSysDsCd=02&mi=1027&panId=0000061235&uppAisTpCd=05"},
+  {id: 31, name: "검단 서해그랑블 라비에", type: "민영 · 인천 검단구 왕길동", sched: "특공 12.28 / 1순위 12.29 / 2순위 12.30", price: "84㎡ 5.92~6.00억", lat: 37.59851, lng: 126.65316, color: "#2563eb", url: "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000616&pblancNo=2026000616"},
+  {id: 32, name: "힐스테이트 고덕엘리스트 A35BL", type: "공공분양(분상제) · 경기 평택 고덕동", sched: "특공 12.22 / 1순위 12.23 / 2순위 12.24", price: "84A 5.79억 / 84B 5.73억 / 84C 5.73억", lat: 37.04899, lng: 127.03136, color: "#16a34a", url: "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000646&pblancNo=2026000646"},
+  {id: 33, name: "힐스테이트 고덕엘리스트 A31BL", type: "공공분양(분상제) · 경기 평택 고덕동", sched: "특공 12.22 / 1순위 12.23 / 2순위 12.24", price: "84A 5.71억 / 84B 5.66억 / 84C 5.67억", lat: 37.05299, lng: 127.02509, color: "#16a34a", url: "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000640&pblancNo=2026000640"}
 ];
 
 const group = [];
@@ -40,9 +42,9 @@ map.fitBounds(L.featureGroup(group).getBounds().pad(0.12));
 const legend = L.control({position: 'topright'});
 legend.onAdd = () => {
   const div = L.DomUtil.create('div', 'legend');
-  div.innerHTML = '<b>수도권 청약 모집 중 2건 (12/19 기준)</b><br>' +
-    '<span class="dot" style="background:#16a34a"></span>신규 편입 (2건)<br>' +
-    '12/18 마감 2건(25·26)은 지도에서 제외';
+  div.innerHTML = '<b>수도권 청약 모집 중 4건 (12/20 기준)</b><br>' +
+    '<span class="dot" style="background:#16a34a"></span>12/20 신규 (2건 · 32·33)<br>' +
+    '<span class="dot" style="background:#2563eb"></span>기존 모집 중 (2건 · 30·31)';
   return div;
 };
 legend.addTo(map);
