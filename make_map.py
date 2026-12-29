@@ -19,8 +19,7 @@ PANEL_W = 600
 ITEMS = [
     dict(id=30, name="수원당수 B-3블록 공공분양", sub="LH 공공분양 · 수원 권선구", lat=37.28864, lng=126.94016, new=False),
     dict(id=31, name="검단 서해그랑블 라비에", sub="민영 · 인천 검단구 왕길동", lat=37.59851, lng=126.65316, new=False),
-    dict(id=32, name="힐스테이트 고덕엘리스트 A35BL", sub="공공분양 · 평택 고덕", lat=37.04899, lng=127.03136, new=True),
-    dict(id=33, name="힐스테이트 고덕엘리스트 A31BL", sub="공공분양 · 평택 고덕", lat=37.05299, lng=127.02509, new=True),
+    dict(id=35, name="동작 보라매역 프리센트", sub="민영 재공급 · 서울 동작 신대방", lat=37.49812, lng=126.92061, new=True),
 ]
 
 
@@ -92,7 +91,7 @@ def main():
                   font=f_pin, fill=(255, 255, 255))
 
     # 지도 위 제목
-    title = "수도권 청약 모집 중 4건 · 2026-12-20"
+    title = "수도권 청약 모집 중 3건 · 2026-12-29"
     tb = draw.textbbox((0, 0), title, font=f_title)
     draw.rounded_rectangle([18, 18, 18 + tb[2] + 36, 18 + tb[3] + 30], radius=12, fill=(255, 255, 255))
     draw.text((36, 30), title, font=f_title, fill=(17, 24, 39))
@@ -120,10 +119,10 @@ def main():
     ly = MH - 152
     draw.rounded_rectangle([tx0 - 16, ly, MW + PANEL_W - 32, ly + 110], radius=10, fill=(248, 250, 252))
     draw.ellipse([tx0, ly + 14, tx0 + 20, ly + 34], fill=(22, 163, 74))
-    draw.text((tx0 + 30, ly + 10), "모집 중 4건 (12/20 기준)", font=f_sub, fill=(17, 24, 39))
-    draw.text((tx0 + 30, ly + 42), "12/20 신규 2건(32·33) 추가", font=f_sub, fill=(75, 85, 99))
-    draw.text((tx0 + 30, ly + 74), "기존 모집 중 2건(30·31) 유지 · 마감 변동 없음", font=f_sub, fill=(75, 85, 99))
-    draw.text((tx0 - 16, ly - 34), "※ 녹색 핀 = 오늘(12/20) 신규 편입, 파란 핀 = 기존 모집 중",
+    draw.text((tx0 + 30, ly + 10), "모집 중 3건 (12/29 기준)", font=f_sub, fill=(17, 24, 39))
+    draw.text((tx0 + 30, ly + 42), "12/28 해링턴 문래(34) 마감 반영", font=f_sub, fill=(75, 85, 99))
+    draw.text((tx0 + 30, ly + 74), "기존 2건(30·31) + 보라매역(35) 표시", font=f_sub, fill=(75, 85, 99))
+    draw.text((tx0 - 16, ly - 34), "※ 녹색 핀 = 최근 편입(35), 파란 핀 = 기존 모집 중",
               font=ImageFont.truetype(FONT_PATH, 17), fill=(120, 120, 120))
 
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "map.png")
