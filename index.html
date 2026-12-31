@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>수도권 청약 공고 지도 (2026-12-30 기준)</title>
+<title>수도권 청약 공고 지도 (2026-12-31 기준)</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <style>
   html, body, #map { margin: 0; padding: 0; width: 100%; height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif; }
@@ -22,10 +22,10 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
 }).addTo(map);
 
 const items = [
-  {id: 30, name: "수원당수지구 B-3블록 공공분양주택", type: "LH 공공분양 · 경기 수원 권선구 당수동", sched: "특공 12.28 / 일반 12.29~30 17:00 마감", price: "59A 5.08억 / 74A 6.20억 / 84A 7.25억", lat: 37.28864, lng: 126.94016, color: "#2563eb", url: "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?aisTpCd=05&ccrCnntSysDsCd=02&mi=1027&panId=0000061235&uppAisTpCd=05"},
-  {id: 31, name: "검단 서해그랑블 라비에", type: "민영 · 인천 검단구 왕길동", sched: "특공 12.28 / 1순위 12.29 / 2순위 12.30 17:30 마감", price: "84㎡ 5.92~6.00억", lat: 37.59851, lng: 126.65316, color: "#2563eb", url: "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000616&pblancNo=2026000616"},
-  {id: 35, name: "동작 보라매역 프리센트 (불법행위 재공급)", type: "민영 재공급 · 서울 동작구 신대방동", sched: "특공 12.29 / 일반 12.30 09:00~17:30 마감", price: "42C 6.61억 / 43D 6.87억 (+옵션)", lat: 37.49812, lng: 126.92061, color: "#2563eb", url: "https://cheongyakgak.com/notice/2026930054/"},
-  {id: 36, name: "HUG 든든전세주택 제13차 (대표 위치)", type: "공공임대(전세) 900호 · 서울446·인천311·경기142·부산1", sched: "접수 12.30 10:00 ~ 2027.1.8 17:00", price: "주변 시세 90% 이하 보증금 (최장 8년)", lat: 37.56650, lng: 126.97800, color: "#16a34a", url: "https://khug.or.kr/jeonse"}
+  {id: 36, name: "HUG 든든전세주택 제13차 (대표 위치)", type: "공공임대(전세) 900호 · 서울446·인천311·경기142·부산1", sched: "접수 12.30 10:00 ~ 2027.1.8 17:00", price: "주변 시세 90% 이하 보증금 (최장 8년)", lat: 37.56650, lng: 126.97800, color: "#2563eb", url: "https://khug.or.kr/jeonse"},
+  {id: 37, name: "구리갈매역세권 S-1블록 우미 린 더 시그니처", type: "민영 분상제 734세대 · 경기 구리시 갈매동", sched: "특공 2027.1.11 / 1순위 1.12 / 2순위 1.13", price: "84㎡ 7.95~8.04억 / 101㎡ 8.95~9.05억 / 111㎡ 9.13억", lat: 37.63483, lng: 127.11566, color: "#16a34a", url: "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000647&pblancNo=2026000647"},
+  {id: 38, name: "고양창릉지구 S-2블록 공공분양주택", type: "LH 공공분양 773세대 · 경기 고양 덕양구 도내동", sched: "특공 2027.1.25 / 일반 1.26~27 (발표 2.17)", price: "59㎡ 6.03~6.08억 / 84㎡ 8.46~8.67억", lat: 37.62515, lng: 126.86238, color: "#16a34a", url: "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000656&pblancNo=2026000656"},
+  {id: 39, name: "고양창릉지구 S-2블록 지분적립형 분양주택", type: "LH 지분적립형 284세대 · 경기 고양 덕양구 도내동", sched: "특공 2027.1.25 / 일반 1.26~27 (발표 2.18)", price: "59㎡ 5.97~6.02억 / 84㎡ 8.42억", lat: 37.62115, lng: 126.86838, color: "#16a34a", url: "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000655&pblancNo=2026000655"}
 ];
 
 const group = [];
@@ -42,9 +42,9 @@ map.fitBounds(L.featureGroup(group).getBounds().pad(0.12));
 const legend = L.control({position: 'topright'});
 legend.onAdd = () => {
   const div = L.DomUtil.create('div', 'legend');
-  div.innerHTML = '<b>수도권 청약 모집 중 4건 (12/30 기준)</b><br>' +
-    '<span class="dot" style="background:#16a34a"></span>신규 편입 (1건 · 36, 대표 위치)<br>' +
-    '<span class="dot" style="background:#2563eb"></span>기존 모집 중 (3건 · 30·31·35, 오늘 마감)';
+  div.innerHTML = '<b>수도권 청약 모집 중 4건 (12/31 기준)</b><br>' +
+    '<span class="dot" style="background:#16a34a"></span>신규 편입 (3건 · 37·38·39)<br>' +
+    '<span class="dot" style="background:#2563eb"></span>기존 모집 중 (1건 · 36, 대표 위치)';
   return div;
 };
 legend.addTo(map);

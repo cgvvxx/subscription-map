@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>수도권 청약 공고 지도 (2026-12-31 기준)</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<style>
+  html, body, #map { margin: 0; padding: 0; width: 100%; height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif; }
+  .legend { background: rgba(255,255,255,0.95); padding: 10px 14px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.15); font-size: 13px; line-height: 1.6; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const map = L.map('map').setView([37.35, 126.95], 10);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '&copy; OpenStreetMap contributors',
+  maxZoom: 18
+}).addTo(map);
+
+const items = [
+  {id: 36, name: "HUG 든든전세주택 제13차 (대표 위치)", type: "공공임대(전세) 900호 · 서울446·인천311·경기142·부산1", sched: "접수 12.30 10:00 ~ 2027.1.8 17:00", price: "주변 시세 90% 이하 보증금 (최장 8년)", lat: 37.56650, lng: 126.97800, color: "#2563eb", url: "https://khug.or.kr/jeonse"},
+  {id: 37, name: "구리갈매역세권 S-1블록 우미 린 더 시그니처", type: "민영 분상제 734세대 · 경기 구리시 갈매동", sched: "특공 2027.1.11 / 1순위 1.12 / 2순위 1.13", price: "84㎡ 7.95~8.04억 / 101㎡ 8.95~9.05억 / 111㎡ 9.13억", lat: 37.63483, lng: 127.11566, color: "#16a34a", url: "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000647&pblancNo=2026000647"},
+  {id: 38, name: "고양창릉지구 S-2블록 공공분양주택", type: "LH 공공분양 773세대 · 경기 고양 덕양구 도내동", sched: "특공 2027.1.25 / 일반 1.26~27 (발표 2.17)", price: "59㎡ 6.03~6.08억 / 84㎡ 8.46~8.67억", lat: 37.62515, lng: 126.86238, color: "#16a34a", url: "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000656&pblancNo=2026000656"},
+  {id: 39, name: "고양창릉지구 S-2블록 지분적립형 분양주택", type: "LH 지분적립형 284세대 · 경기 고양 덕양구 도내동", sched: "특공 2027.1.25 / 일반 1.26~27 (발표 2.18)", price: "59㎡ 5.97~6.02억 / 84㎡ 8.42억", lat: 37.62115, lng: 126.86838, color: "#16a34a", url: "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000655&pblancNo=2026000655"}
+];
+
+const group = [];
+items.forEach(it => {
+  const m = L.circleMarker([it.lat, it.lng], {
+    radius: 10, fillColor: it.color, color: '#fff', weight: 2, opacity: 1, fillOpacity: 0.92
+  }).addTo(map);
+  m.bindTooltip(`${it.id}. ${it.name}`, {permanent: false, direction: 'top'});
+  m.bindPopup(`<b>${it.id}. ${it.name}</b><br>${it.type}<br>일정: ${it.sched}<br>가격: ${it.price}<br><a href="${it.url}" target="_blank">공고 바로가기</a>`);
+  group.push(m);
+});
+map.fitBounds(L.featureGroup(group).getBounds().pad(0.12));
+
+const legend = L.control({position: 'topright'});
+legend.onAdd = () => {
+  const div = L.DomUtil.create('div', 'legend');
+  div.innerHTML = '<b>수도권 청약 모집 중 4건 (12/31 기준)</b><br>' +
+    '<span class="dot" style="background:#16a34a"></span>신규 편입 (3건 · 37·38·39)<br>' +
+    '<span class="dot" style="background:#2563eb"></span>기존 모집 중 (1건 · 36, 대표 위치)';
+  return div;
+};
+legend.addTo(map);
+</script>
+</body>
+</html>
